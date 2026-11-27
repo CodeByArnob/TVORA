@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TVORA</string>
+    <string name="app_tagline">আপনার টিভির পূর্ণ নিয়ন্ত্রণ নিন।</string>
+    <string name="nav_dashboard">ড্যাশবোর্ড</string>
+    <string name="nav_devices">ডিভাইস</string>
+    <string name="nav_analyzer">বিশ্লেষক</string>
+    <string name="nav_apps">অ্যাপস</string>
+    <string name="nav_settings">সেটিংস</string>
+</resources>

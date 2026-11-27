@@ -1,0 +1,16 @@
+name: Feature Request
+description: Propose a new capability or UX improvement for TVORA
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Problem & Proposed Improvement
+    validations:
+      required: true
+  - type: textarea
+    id: safety_privacy
+    attributes:
+      label: Safety, Privacy & Compatibility Considerations
+      description: How should TVORA keep this local-only, reversible, and safe on unknown TVs?

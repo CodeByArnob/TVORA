@@ -1,0 +1,36 @@
+name: TV Compatibility Report
+description: Share real hardware test results to improve TVORA's compatibility catalog
+title: "[TV Profile]: "
+labels: ["compatibility"]
+body:
+  - type: input
+    id: manufacturer_model
+    attributes:
+      label: TV Manufacturer & Exact Model
+      placeholder: "e.g. TCL 55C845 / Strong LEAP-S1"
+    validations:
+      required: true
+  - type: input
+    id: os_version
+    attributes:
+      label: OS Flavor & Android Version
+      placeholder: "e.g. Google TV, Android 12 (API 32)"
+    validations:
+      required: true
+  - type: checkboxes
+    id: tested_features
+    attributes:
+      label: Features Verified on Physical TV Hardware
+      options:
+        - label: mDNS/NSD Discovery
+        - label: Legacy TCP ADB (5555)
+        - label: Wireless Debugging Pairing (TLS + 6-digit PIN)
+        - label: Package Disable & Enable Recovery
+        - label: Default Launcher Replacement Survived Reboot
+  - type: textarea
+    id: caveats
+    attributes:
+      label: Known Issues, Protected Packages, or Side Effects
+      description: Note any packages that affected HDMI inputs, Wi-Fi, Cast, or Settings remote keys.
+    validations:
+      required: true

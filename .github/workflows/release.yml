@@ -1,0 +1,106 @@
+name: Release APK
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate tag matches app versionName
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          APP_VERSION=$(grep 'versionName =' app/build.gradle.kts | head -n1 | cut -d'"' -f2)
+          echo "Tag version: $TAG_VERSION | App version: $APP_VERSION"
+          if [ "$TAG_VERSION" != "$APP_VERSION" ]; then
+            echo "Tag version does not match versionName in app/build.gradle.kts"
+            exit 1
+          fi
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Run unit tests and lint checks
+        run: ./gradlew test testDebugUnitTest lintDebug --stacktrace
+
+      - name: Decode signing keystore from secret when configured
+        env:
+          KEYSTORE_BASE64: ${{ secrets.TVORA_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > release.jks
+            echo "TVORA_KEYSTORE_PATH=$(pwd)/release.jks" >> "$GITHUB_ENV"
+            echo "HAS_RELEASE_SIGNING=true" >> "$GITHUB_ENV"
+          else
+            echo "HAS_RELEASE_SIGNING=false" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build Release APK
+        env:
+          TVORA_KEYSTORE_PASSWORD: ${{ secrets.TVORA_KEYSTORE_PASSWORD }}
+          TVORA_KEY_ALIAS: ${{ secrets.TVORA_KEY_ALIAS }}
+          TVORA_KEY_PASSWORD: ${{ secrets.TVORA_KEY_PASSWORD }}
+        run: ./gradlew assembleRelease --stacktrace
+
+      - name: Package, sign fallback if unconfigured, verify, and checksum
+        run: |
+          mkdir -p dist
+          APK_OUT="dist/TVORA-${GITHUB_REF_NAME}.apk"
+          HOME_OUT="dist/TVORA-Home-${GITHUB_REF_NAME}.apk"
+          RAW_SIGNED="app/build/outputs/apk/release/app-release.apk"
+          RAW_UNSIGNED="app/build/outputs/apk/release/app-release-unsigned.apk"
+          HOME_APK="tvlauncher/build/outputs/apk/release/tvlauncher-release.apk"
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n1)
+          ZIPALIGN=$(find "$ANDROID_HOME/build-tools" -name zipalign | sort -V | tail -n1)
+
+          if [ -f "$HOME_APK" ]; then
+            cp "$HOME_APK" "$HOME_OUT"
+            "$APKSIGNER" verify --print-certs "$HOME_OUT"
+          fi
+
+          if [ "$HAS_RELEASE_SIGNING" = "true" ] && [ -f "$RAW_SIGNED" ]; then
+            cp "$RAW_SIGNED" "$APK_OUT"
+            "$APKSIGNER" verify --print-certs "$APK_OUT"
+            echo "Signed with configured repository release keystore." > dist/release-notes.txt
+          else
+            echo "Signing secrets not configured; signing release APK with ephemeral CI test key so the APK remains installable."
+            keytool -genkeypair -v -keystore ephemeral.jks -storepass tvora-ci-temp -keypass tvora-ci-temp -alias tvora-ci -keyalg RSA -keysize 2048 -validity 365 -dname "CN=TVORA CI Test Build,O=TVORA"
+            "$ZIPALIGN" -f 4 "$RAW_UNSIGNED" aligned.apk
+            "$APKSIGNER" sign --ks ephemeral.jks --ks-pass pass:tvora-ci-temp --key-pass pass:tvora-ci-temp --out "$APK_OUT" aligned.apk
+            "$APKSIGNER" verify --print-certs "$APK_OUT"
+            rm -f ephemeral.jks aligned.apk
+            echo "**Notice:** Maintainer release signing secrets were not configured for this workflow run. This APK is signed with a temporary CI test key for installability verification and is not a maintainer-signed production release." > dist/release-notes.txt
+          fi
+
+          (cd dist && sha256sum *.apk > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+
+      - name: Clean temporary keystore
+        if: always()
+        run: rm -f release.jks
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/TVORA-${{ github.ref_name }}.apk
+            dist/TVORA-Home-${{ github.ref_name }}.apk
+            dist/SHA256SUMS.txt
+          body_path: dist/release-notes.txt
+          generate_release_notes: true

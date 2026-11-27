@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer subtle geometric screen bezel -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M31,35 L77,35 A6,6 0 0,1 83,41 L83,65 A6,6 0 0,1 77,71 L31,71 A6,6 0 0,1 25,65 L25,41 A6,6 0 0,1 31,35 Z"
+        android:strokeWidth="4.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endX="83"
+                android:endY="71"
+                android:startX="25"
+                android:startY="35"
+                android:type="linear">
+                <item android:color="#FF14E096" android:offset="0.0" />
+                <item android:color="#FF26D0CE" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Minimalist precision TV stand bar -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M43,78 L65,78"
+        android:strokeColor="#FF26D0CE"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.6" />
+
+    <!-- Precision aperture / signal pulse emblem inside screen -->
+    <path
+        android:fillColor="#1A14E096"
+        android:pathData="M33,42 L75,42 A2,2 0 0,1 77,44 L77,62 A2,2 0 0,1 75,64 L33,64 A2,2 0 0,1 31,62 L31,44 A2,2 0 0,1 33,42 Z" />
+
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M38,56 L45,56 L49,47 L55,59 L60,51 L64,56 L70,56"
+        android:strokeColor="#FF14E096"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.2" />
+
+    <!-- Focus core dot -->
+    <path
+        android:fillColor="#FF26D0CE"
+        android:pathData="M71.5,46 A2.5,2.5 0 1,1 66.5,46 A2.5,2.5 0 1,1 71.5,46 Z" />
+</vector>

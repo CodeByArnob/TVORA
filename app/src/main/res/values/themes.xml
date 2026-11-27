@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TVORA" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/tvora_charcoal</item>
+    </style>
+
+    <style name="Theme.TVORA.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/tvora_charcoal</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/Theme.TVORA</item>
+    </style>
+</resources>

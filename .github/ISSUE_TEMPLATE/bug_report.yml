@@ -1,0 +1,40 @@
+name: Bug Report
+description: Report a crash, ADB connection error, or unexpected TVORA behavior
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Never paste pairing PINs, unredacted IP addresses, serial numbers, or RSA keys. Use TVORA's **Diagnostics -> Copy** button which redacts sensitive fields automatically."
+  - type: input
+    id: app_version
+    attributes:
+      label: TVORA Version
+      placeholder: "e.g. 1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: phone_device
+    attributes:
+      label: Phone Model & Android Version
+      placeholder: "e.g. Pixel 8, Android 15"
+    validations:
+      required: true
+  - type: input
+    id: tv_device
+    attributes:
+      label: TV Brand, Model & Android TV / Google TV Version
+      placeholder: "e.g. Sony BRAVIA XR-55A80K, Android 12 Google TV"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Redacted Diagnostic Output
+      placeholder: "Paste redacted report from Diagnostics -> Copy"

@@ -1,0 +1,4 @@
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+-keep class com.codebyarnob.tvora.launcher.LauncherConfigReceiver { *; }
+-keep class com.codebyarnob.tvora.launcher.MainActivity { *; }
+-keepclassmembers class com.codebyarnob.tvora.core.model.** { *; }

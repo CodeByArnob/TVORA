@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TVORA</string>
+    <string name="app_tagline">Behalten Sie die Kontrolle über Ihren Fernseher.</string>
+    <string name="nav_dashboard">Übersicht</string>
+    <string name="nav_devices">Geräte</string>
+    <string name="nav_analyzer">Analyse</string>
+    <string name="nav_apps">Apps</string>
+    <string name="nav_settings">Einstellungen</string>
+</resources>
